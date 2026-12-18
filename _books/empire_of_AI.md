@@ -2,9 +2,9 @@
 layout: book-review
 title: Empire of AI
 author: Karen Hao
-cover: assets/img/book_covers/empire_of_ai.jpg
+cover: #assets/img/book_covers/empire_of_ai.jpg
 olid: # use Open Library ID to fetch cover (if no `cover` is provided)
-isbn: # use ISBN to fetch cover (if no `olid` is provided, dashes are optional)
+isbn: 9780593657515 # use ISBN to fetch cover (if no `olid` is provided, dashes are optional)
 categories:
 tags:
 buy_link:
