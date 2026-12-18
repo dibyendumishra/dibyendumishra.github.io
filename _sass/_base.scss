@@ -1166,6 +1166,65 @@ swiper-container {
   --swiper-pagination-bullet-inactive-color: var(--global-text-color);
 }
 
+.bookshelf-carousel-wrapper {
+  position: relative;
+  padding: 0 2rem;
+}
+
+.bookshelf-carousel-prev,
+.bookshelf-carousel-next {
+  position: absolute;
+  top: 110px;
+  z-index: 1;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--global-theme-color);
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+}
+
+.bookshelf-carousel-prev {
+  left: 0;
+}
+
+.bookshelf-carousel-next {
+  right: 0;
+}
+
+.bookshelf-carousel {
+  --swiper-pagination-bottom: -1.5rem;
+  margin: 1.5rem 0 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.bookshelf-slide {
+  width: 150px;
+  text-align: center;
+
+  img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+  }
+
+  p {
+    margin: 0.75rem 0;
+  }
+
+  .bookshelf-author {
+    margin-top: -0.5rem;
+    color: var(--global-text-color-light);
+    font-size: 0.8rem;
+  }
+}
+
 .ps-root {
   .ps-algorithm {
     margin: 0.8em 0;

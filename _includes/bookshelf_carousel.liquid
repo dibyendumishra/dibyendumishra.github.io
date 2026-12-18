@@ -1,0 +1,44 @@
+{% if site.books.size > 0 %}
+  <h2>on my bookshelf</h2>
+  <div class="bookshelf-carousel-wrapper">
+    <button class="bookshelf-carousel-prev" type="button" aria-label="Previous books">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <swiper-container
+      class="bookshelf-carousel"
+      keyboard="true"
+      navigation="false"
+      pagination="true"
+      pagination-clickable="true"
+      rewind="true"
+      slides-per-view="auto"
+      space-between="16"
+      aria-label="Bookshelf"
+    >
+      {% for book in site.books reversed %}
+        <swiper-slide class="bookshelf-slide">
+          {% if book.cover %}
+            {% assign cover_path = book.cover | remove_first: '#' %}
+            <img alt="{{ book.title }} cover" src="{{ cover_path | relative_url }}">
+          {% elsif book.olid %}
+            <img alt="{{ book.title }} cover" src="https://covers.openlibrary.org/b/olid/{{ book.olid }}-L.jpg?default=false">
+          {% elsif book.isbn %}
+            <img alt="{{ book.title }} cover" src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-L.jpg?default=false">
+          {% endif %}
+          <p class="bookshelf-title">{{ book.title }}</p>
+          {% if book.author %}
+            <p class="bookshelf-author">{{ book.author }}</p>
+          {% endif %}
+        </swiper-slide>
+      {% endfor %}
+    </swiper-container>
+    <button class="bookshelf-carousel-next" type="button" aria-label="Next books">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <script>
+    const bookshelfCarousel = document.querySelector('.bookshelf-carousel');
+    document.querySelector('.bookshelf-carousel-prev').addEventListener('click', () => bookshelfCarousel.swiper.slidePrev());
+    document.querySelector('.bookshelf-carousel-next').addEventListener('click', () => bookshelfCarousel.swiper.slideNext());
+  </script>
+{% endif %}
