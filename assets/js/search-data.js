@@ -379,11 +379,66 @@ ninja.data = [{
             window.location.href = "/blog/2015/formatting-and-links/";
           
         },
-      },{id: "books-empire-of-ai",
+      },{id: "books-programmed-visions",
+          title: 'Programmed Visions',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/88programmed_visions/";
+            },},{id: "books-encoding-race-encoding-class",
+          title: 'Encoding Race, Encoding Class',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/89encoding_race_encoding_class/";
+            },},{id: "books-empire-of-ai",
           title: 'Empire of AI',
           description: "",
           section: "Books",handler: () => {
-              window.location.href = "/books/empire_of_AI/";
+              window.location.href = "/books/90empire_of_AI/";
+            },},{id: "books-planning-democracy",
+          title: 'Planning Democracy',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/91planning_democracy/";
+            },},{id: "books-blood-in-the-machine",
+          title: 'Blood in the Machine',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/92blood_in_the_machine/";
+            },},{id: "books-democracy-39-s-data",
+          title: 'Democracy&amp;#39;s Data',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/93democracys_data/";
+            },},{id: "books-wasted",
+          title: 'Wasted',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/94wasted/";
+            },},{id: "books-the-rise-and-fall-of-the-artificial-state",
+          title: 'The Rise and Fall of the Artificial State',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/95rise_and_fall_of_the_artificial_state/";
+            },},{id: "books-the-mushroom-at-the-end-of-the-world",
+          title: 'The Mushroom at the End of the World',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/96mushroom_at_the_end_of_the_world/";
+            },},{id: "books-government-of-paper",
+          title: 'Government of Paper',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/97govt_of_paper/";
+            },},{id: "books-cobalt-red",
+          title: 'Cobalt Red',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/98cobalt_red/";
+            },},{id: "books-artificial-intimacy",
+          title: 'Artificial Intimacy',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/99artificial_intimacy/";
             },},{id: "news-a-simple-inline-announcement",
           title: 'A simple inline announcement.',
           description: "",
