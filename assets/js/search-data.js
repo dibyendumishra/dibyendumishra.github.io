@@ -444,16 +444,20 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/99artificial_intimacy/";
-            },},{id: "news-a-simple-inline-announcement",
-          title: 'A simple inline announcement.',
+            },},{id: "news-received-a-grant-from-the-mario-einaudi-center-for-international-studies-to-support-my-graduate-research-at-cornell-university",
+          title: 'Received a grant from the Mario Einaudi Center for International Studies to support...',
           description: "",
-          section: "News",},{id: "news-a-long-announcement-with-details",
-          title: 'A long announcement with details',
+          section: "News",},{id: "news-presented-my-student-paper-titled-coding-the-state-errors-patchwork-and-politics-of-translation-in-structuring-india-s-right-to-work-program-at-sigcis-2026",
+          title: 'Presented my student paper titled “Coding the State: Errors, Patchwork and Politics of...',
           description: "",
-          section: "News",handler: () => {
-              window.location.href = "/news/announcement_2/";
-            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
-          title: 'A simple inline announcement with Markdown emoji! :sparkles: :smile:',
+          section: "News",},{id: "news-workshop-titled-ensuring-equitable-ai-transitions-in-higher-education-workplaces-and-beyond-accepted-at-national-center-s-53rd-annual-national-conference",
+          title: 'Workshop titled “Ensuring Equitable AI Transitions in Higher Education Workplaces and Beyond” accepted...',
+          description: "",
+          section: "News",},{id: "news-graduated-with-a-ms-from-the-cornell-s-ann-bowers-school-of-computing-and-information-science",
+          title: 'Graduated with a MS from the Cornell’s Ann Bowers School of Computing and...',
+          description: "",
+          section: "News",},{id: "news-full-paper-on-social-shaping-of-gen-ai-election-propaganda-in-india-and-taiwan-accepted-at-chi-2027",
+          title: 'Full Paper on social shaping of Gen AI election propaganda in India and...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
