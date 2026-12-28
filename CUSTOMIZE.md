@@ -156,7 +156,7 @@ A variety of beautiful theme colors have been selected for you to choose from. T
 
 ## Adding social media information
 
-You can add your social media links by adding the specified information in the [\_data/socials.yml](_data/socials.yml) file. This information will appear at the bottom of the `About` page and in the search results by default, but this could be changed to appear at the header of the page by setting `enable_navbar_social: true` and doesn't appear in the search by setting `socials_in_search: false`, both in [\_config.yml](_config.yml).
+You can add your social media links by adding the specified information in the [\_data/socials.yml](_data/socials.yml) file. On this site, the links appear beside the profile image on the `About` page. Set `socials_in_search: false` in [\_config.yml](_config.yml) to hide them from search results. The navbar displays the site title rather than social links.
 
 ## Adding a newsletter
 

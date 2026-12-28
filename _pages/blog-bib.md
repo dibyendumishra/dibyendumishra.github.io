@@ -4,7 +4,7 @@ permalink: /blog-posts/
 title: blog posts
 description: A collection of some of my academic blog posts
 nav: true
-nav_order: 3
+nav_order: 2
 ---
 
 <!-- _pages/blog.md.md -->

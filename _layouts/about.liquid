@@ -72,10 +72,49 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
+      <h2 id="publications">
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">publications</a>
       </h2>
-      {% include selected_papers.liquid %}
+      <ul class="nav nav-tabs" id="publication-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="articles-tab"
+            data-toggle="tab"
+            data-target="#articles-panel"
+            type="button"
+            role="tab"
+            aria-controls="articles-panel"
+            aria-selected="true"
+          >
+            articles
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="press-tab"
+            data-toggle="tab"
+            data-target="#press-panel"
+            type="button"
+            role="tab"
+            aria-controls="press-panel"
+            aria-selected="false"
+          >
+            in the press
+          </button>
+        </li>
+      </ul>
+      <div class="tab-content pt-3">
+        <div class="tab-pane fade show active" id="articles-panel" role="tabpanel" aria-labelledby="articles-tab">
+          {% include selected_papers.liquid %}
+        </div>
+        <div class="tab-pane fade" id="press-panel" role="tabpanel" aria-labelledby="press-tab">
+          <div class="publications press-publications">
+            {% press_coverage %}
+          </div>
+        </div>
+      </div>
     {% endif %}
 
     {% include bookshelf_carousel.liquid %}

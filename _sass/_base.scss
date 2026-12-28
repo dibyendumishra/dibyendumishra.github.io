@@ -989,6 +989,54 @@ footer.sticky-bottom {
   }
 }
 
+.press-publications {
+  ul.press-links {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+
+    li.press-item {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(8rem, 11rem) minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 1rem;
+      margin-bottom: 0;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+
+    .press-year {
+      color: var(--global-text-color-light);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .press-outlet {
+      color: gold;
+    }
+
+    .press-headline {
+      color: var(--global-theme-color);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      li.press-item {
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+        column-gap: 0.75rem;
+      }
+
+      .press-headline {
+        grid-column: 2;
+      }
+    }
+  }
+}
+
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;
