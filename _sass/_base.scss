@@ -1037,6 +1037,23 @@ footer.sticky-bottom {
   }
 }
 
+.publication-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.publication-scholar-link {
+  margin-bottom: 0.5rem;
+  color: var(--global-theme-color);
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+  }
+}
+
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;

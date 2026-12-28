@@ -75,36 +75,46 @@ layout: default
       <h2 id="publications">
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">publications</a>
       </h2>
-      <ul class="nav nav-tabs" id="publication-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button
-            class="nav-link active"
-            id="articles-tab"
-            data-toggle="tab"
-            data-target="#articles-panel"
-            type="button"
-            role="tab"
-            aria-controls="articles-panel"
-            aria-selected="true"
-          >
-            articles
-          </button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button
-            class="nav-link"
-            id="press-tab"
-            data-toggle="tab"
-            data-target="#press-panel"
-            type="button"
-            role="tab"
-            aria-controls="press-panel"
-            aria-selected="false"
-          >
-            in the press
-          </button>
-        </li>
-      </ul>
+      <div class="publication-tabs-row">
+        <ul class="nav nav-tabs" id="publication-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="articles-tab"
+              data-toggle="tab"
+              data-target="#articles-panel"
+              type="button"
+              role="tab"
+              aria-controls="articles-panel"
+              aria-selected="true"
+            >
+              articles
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="press-tab"
+              data-toggle="tab"
+              data-target="#press-panel"
+              type="button"
+              role="tab"
+              aria-controls="press-panel"
+              aria-selected="false"
+            >
+              in the press
+            </button>
+          </li>
+        </ul>
+        <a
+          class="publication-scholar-link"
+          href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          google scholar
+        </a>
+      </div>
       <div class="tab-content pt-3">
         <div class="tab-pane fade show active" id="articles-panel" role="tabpanel" aria-labelledby="articles-tab">
           {% include selected_papers.liquid %}
