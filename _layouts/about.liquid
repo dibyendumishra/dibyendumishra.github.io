@@ -2,42 +2,55 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
   <article>
     {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
+      <div class="profile-intro">
+        <div class="profile">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid z-depth-1
       rounded' %}
+            {% endif %}
+            {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2 }}px, 20vw{% endcapture %}
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+              cache_bust=true
+            %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+        </div>
+        <div class="profile-contact">
+          <h1 class="post-title">
+            {% if site.title == 'blank' %}
+              <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+              {{ site.last_name }}
+            {% else %}
+              {{ site.title }}
+            {% endif %}
+          </h1>
+          <p class="profile-tagline">{{ page.profile.tagline }}</p>
+          <div class="profile-links">
+            {% if page.profile.email %}
+              <span class="profile-email">{{ page.profile.email }}</span>
+            {% endif %}
+            {% if page.profile.email and page.social %}
+              <span class="profile-separator" aria-hidden="true">|</span>
+            {% endif %}
+            {% if page.social %}
+              <div class="social profile-social">
+                <div class="contact-icons">{% include social.liquid %}</div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
       </div>
     {% endif %}
-    <div class="clearfix">{{ content }}</div>
+    <div class="profile-bio">{{ content }}</div>
     <hr>
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
@@ -66,16 +79,6 @@ layout: default
     {% endif %}
 
     {% include bookshelf_carousel.liquid %}
-
-    {% comment %}
-      <!-- Social -->
-      {% if page.social %}
-        <div class="social">
-          <div class="contact-note">{{ site.contact_note }}</div>
-          <div class="contact-icons">{% include social.liquid %}</div>
-        </div>
-      {% endif %}
-    {% endcomment %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% include newsletter.liquid center=true %}
