@@ -379,7 +379,12 @@ ninja.data = [{
             window.location.href = "/blog/2015/formatting-and-links/";
           
         },
-      },{id: "books-programmed-visions",
+      },{id: "books-the-participant",
+          title: 'The Participant',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/87the_participant/";
+            },},{id: "books-programmed-visions",
           title: 'Programmed Visions',
           description: "",
           section: "Books",handler: () => {
