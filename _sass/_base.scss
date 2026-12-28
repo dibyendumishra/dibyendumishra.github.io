@@ -255,21 +255,16 @@ ul.task-list input[type="checkbox"] {
     margin: 0;
 
     figure {
-      aspect-ratio: 4 / 3;
       margin: 0;
-      overflow: hidden;
     }
 
     picture {
       display: block;
-      height: 100%;
     }
 
     img {
       display: block;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      height: auto;
     }
   }
 
@@ -297,10 +292,15 @@ ul.task-list input[type="checkbox"] {
 
   .profile-email {
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .profile-separator {
     color: var(--global-text-color-light);
+  }
+
+  .profile-social {
+    min-width: 0;
   }
 
   .profile-links .contact-icons {
@@ -312,6 +312,22 @@ ul.task-list input[type="checkbox"] {
       &:last-child {
         margin-right: 0;
       }
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .profile-intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+
+    .profile {
+      max-width: 16rem;
+      margin-inline: 0;
+    }
+
+    .profile-separator {
+      display: none;
     }
   }
 }
@@ -1037,6 +1053,15 @@ footer.sticky-bottom {
   }
 }
 
+.publication-scholar-note {
+  margin: 0;
+}
+
+.publication-scholar-note em {
+  color: var(--global-text-color-light);
+  color: color-mix(in srgb, var(--global-text-color-light) 80%, var(--global-bg-color));
+}
+
 .publication-tabs-row {
   display: flex;
   flex-wrap: wrap;
@@ -1045,7 +1070,6 @@ footer.sticky-bottom {
 }
 
 .publication-scholar-link {
-  margin-bottom: 0.5rem;
   color: var(--global-theme-color);
 
   &:hover {

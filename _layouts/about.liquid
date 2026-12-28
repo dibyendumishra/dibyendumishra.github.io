@@ -49,6 +49,7 @@ layout: default
           </div>
         </div>
       </div>
+      <hr>
     {% endif %}
     <div class="profile-bio">{{ content }}</div>
     <hr>
@@ -102,21 +103,26 @@ layout: default
               aria-controls="press-panel"
               aria-selected="false"
             >
-              in the press
+              media coverage
             </button>
           </li>
         </ul>
-        <a
-          class="publication-scholar-link"
-          href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          google scholar
-        </a>
       </div>
       <div class="tab-content pt-3">
         <div class="tab-pane fade show active" id="articles-panel" role="tabpanel" aria-labelledby="articles-tab">
+          <p class="publication-scholar-note">
+            <em>
+              Please check
+              <a
+                class="publication-scholar-link"
+                href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                >google scholar</a
+              >
+              for a more updated list
+            </em>
+          </p>
           {% include selected_papers.liquid %}
         </div>
         <div class="tab-pane fade" id="press-panel" role="tabpanel" aria-labelledby="press-tab">
