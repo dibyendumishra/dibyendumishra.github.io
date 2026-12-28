@@ -35,6 +35,42 @@ table {
   }
 }
 
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .news-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .news-date {
+    color: var(--global-text-color);
+    font-size: 0.875rem;
+    font-weight: normal;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .news-content {
+    font-size: 1rem;
+  }
+}
+
+.recent-news-section {
+  margin-bottom: 2rem;
+}
+
 a,
 table.table a {
   color: var(--global-theme-color);
