@@ -25,7 +25,7 @@
           {% endfor %}
 
           <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
+          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}" data-nav-path="/">
             <a class="nav-link" href="{{ '/' | relative_url }}">
               {{- about_title }}
               {% if page.permalink == '/' %}
@@ -45,7 +45,11 @@
                     {% assign has_active_child = true %}
                   {% endif %}
                 {% endfor %}
-                <li class="nav-item dropdown {% if page.title == p.title or has_active_child %}active{% endif %}">
+                <li
+                  class="nav-item dropdown {% if page.title == p.title or has_active_child %}active{% endif %}"
+                  data-nav-path="{{ p.permalink }}"
+                  data-nav-active-paths="{% if p.nav_active_paths %}{{ p.nav_active_paths | join: ',' }}{% endif %}"
+                >
                   <a
                     class="nav-link dropdown-toggle"
                     href="#"
@@ -77,7 +81,11 @@
                 </li>
               {% else %}
                 {% assign parent_link = p.permalink | remove: 'index.html' %}
-                <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
+                <li
+                  class="nav-item {% if page.url contains parent_link %}active{% endif %}"
+                  data-nav-path="{{ parent_link }}"
+                  data-nav-active-paths="{% if p.nav_active_paths %}{{ p.nav_active_paths | join: ',' }}{% endif %}"
+                >
                   {%- if p.nav_url -%}
                     {%- assign url = p.nav_url -%}
                   {%- elsif p.permalink contains '://' -%}
@@ -128,3 +136,87 @@
     </progress>
   {% endif %}
 </header>
+
+<script>
+  (() => {
+    const navbar = document.querySelector("#navbarNav");
+    if (!navbar) return;
+
+    const navItems = Array.from(navbar.querySelectorAll(".navbar-nav > .nav-item"));
+    const clearActive = () => {
+      navItems.forEach((item) => {
+        item.classList.remove("active");
+        item.querySelectorAll(":scope > .nav-link .sr-only").forEach((label) => label.remove());
+      });
+    };
+    const activate = (item) => {
+      const link = item && item.querySelector(":scope > .nav-link");
+      if (!link) return;
+      clearActive();
+      item.classList.add("active");
+      const label = document.createElement("span");
+      label.className = "sr-only";
+      label.textContent = "(current)";
+      link.append(label);
+    };
+    const normalizePath = (path) => {
+      const normalized = path.replace(/\/+$/, "");
+      return normalized || "/";
+    };
+    const updateActive = () => {
+      const hash = window.location.hash;
+      const pagePath = normalizePath(window.location.pathname);
+      clearActive();
+
+      if (hash) {
+        const hashMatch = navItems.find((item) => {
+          const link = item.querySelector(":scope > .nav-link");
+          if (!link) return false;
+          const url = new URL(link.href);
+          return url.pathname === window.location.pathname && url.hash === hash;
+        });
+        if (hashMatch) {
+          activate(hashMatch);
+          return;
+        }
+      }
+
+      if (pagePath === "/" && !hash) {
+        activate(navItems[0]);
+        return;
+      }
+
+      const pathMatch = navItems.find((item) => {
+        const link = item.querySelector(":scope > .nav-link");
+        if (!link) return false;
+        const url = new URL(link.href);
+        if (url.hash) return false;
+
+        const navPath = normalizePath(item.dataset.navPath || url.pathname);
+        const activePaths = (item.dataset.navActivePaths || "")
+          .split(",")
+          .map(normalizePath)
+          .filter((path) => path !== "/" || navPath === "/");
+
+        return (
+          pagePath === navPath ||
+          activePaths.some((path) => pagePath === path || pagePath.startsWith(`${path}/`)) ||
+          (navPath !== "/" && pagePath.startsWith(`${navPath}/`))
+        );
+      });
+      if (pathMatch) activate(pathMatch);
+    };
+
+    navbar.addEventListener("click", (event) => {
+      const link = event.target.closest(".nav-link");
+      if (!link) return;
+      const item = link.closest(".nav-item");
+      if (!item || item.classList.contains("dropdown")) return;
+      activate(item);
+    });
+
+    updateActive();
+    window.addEventListener("hashchange", updateActive);
+    window.addEventListener("popstate", updateActive);
+  })();
+</script>
