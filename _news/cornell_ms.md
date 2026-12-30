@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Graduated with a MS from the Cornell's Ann Bowers School of Computing and Information Science.
+Graduated with an MS from the Cornell's Ann Bowers School of Computing and Information Science.
